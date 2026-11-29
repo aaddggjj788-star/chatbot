@@ -7,6 +7,55 @@
     "requireExactCommentMatch": true
   },
   "fallbackProfiles": {
+        "12720wealth_threshold": {
+      "enabled": true,
+      "maxAutoUse": 1,
+      "categories": {
+      "valid_answer": {
+        "description": "今回の質問は、相談者自身がお金持ちだと考える総資産額の基準を確認するもの。「総資産」「お金持ち」という文字の有無は回答成立条件に含めない。本人がお金持ちだと考える金額を提示していれば有効回答とする。「1000万円」「5000万円」「1億円」「一億円」「十億円」「1億円くらい」「最低でも5000万円」「1億円以上」「5000万円から1億円くらい」などはすべて有効。算用数字、漢数字、金額単位、概算表現、下限指定、金額範囲を認める。金額の大小による上限は設けない。ただし、現在の収入額、貯金額、借金額、本人が欲しい金額などを説明しているだけで、お金持ちと考える資産額の基準を回答していない場合は有効回答としない。本人がお金持ちだと考える総資産額の基準を提示していれば有効回答とする。単位のない4桁の数値のみの回答についても万円単位として解釈し、有効回答とする。全角数字、半角数字、概算表現も許容する。数値を示しているが金額の単位がなく、金額を特定できない。ただし、単位のない4桁の数値を万円単位として許容する条件に該当する場合はvalid_answerとして扱い、本カテゴリーには分類しない。",
+        "action": "continue_without_ai"
+      },
+      "meaning_question": {
+        "description": "総資産の意味や、お金持ちの基準について質問しているが、本人の考える基準額はまだ示していない。",
+        "template": "今回伺っているのは、一般的なお金持ちの基準ではなく、貴方ご自身がどのように考えているかという事です。\n\n貯蓄や不動産などの資産を含め、どれくらいの総資産があればお金持ちだと思えるのか、お考えをお聞かせ下さいね。",
+        "commentPolicy": "same"
+      },
+      "uncertain_amount": {
+        "description": "お金持ちと考える金額の基準が分からない、考えた事がない、金額を決められないと伝えている。",
+        "template": "普段から具体的な金額を考えている方ばかりではありませんからね。\n\n特に決まった基準がなければ、そのようにお答えいただいても構いません。",
+        "commentPolicy": "same"
+      },
+      "amount_unit_missing": {
+        "description": "「5000」「10000くらい」など数値を示しているが、円・万円・億円などの単位がなく、金額を特定できない。",
+        "template": "数字は確認しましたが、金額の単位についても教えていただけますか？\n\n「5000万円」「1億円」のようにお教え下さいね。",
+        "commentPolicy": "same"
+      },
+      "multiple_amounts": {
+        "description": "複数の金額を候補として提示しているが、本人がどの金額を基準として考えているのか判断できない。金額範囲や最低基準を回答している場合はvalid_answer。",
+        "template": "いくつかの金額が思い浮かんでいるのですね。\n\nお金持ちと言える最低限の金額や、おおよその金額範囲でも構いませんので、お考えをお聞かせ下さい。",
+        "commentPolicy": "same"
+      },
+      "format_question": {
+        "description": "回答方法や金額の記入形式について質問している。本人の考える基準額が明確に示されている場合はvalid_answer。",
+        "template": "特に決まった書き方はありません。\n\n貴方が思う金額が分かる形でお教えいただければ大丈夫ですよ。",
+        "commentPolicy": "same"
+      },
+      "non_monetary_definition": {
+        "description": "お金持ちかどうかは資産額では決まらない、生活に余裕がある事が大切など、金額以外の価値観を明確に回答している。",
+        "action": "continue_without_ai"
+      },
+      "refusal": {
+        "description": "資産額の基準について回答したくないという意思を示している。",
+        "template": "分かりました。こちらの質問については回答いただかなくても構いませんよ。"
+      },
+      "missing_answer": {
+        "description": "質問に対する金額や価値観が示されておらず、回答内容から本人のお金持ちの基準を読み取ることができない。",
+        "template": "今回伺っているのは、貴方ご自身がお金持ちだと考える基準についてです。\n\n具体的な金額や、どのような生活ができる状態を指すのかなど、お考えをお聞かせ下さいね。",
+        "commentPolicy": "same"
+      }
+    },
+    "noTemplateAction": "existing_false_flow"
+  },
     "12704concern_presence": {
       "enabled": true,
       "maxAutoUse": 1,
@@ -1093,6 +1142,21 @@
     }
   },
   "rules": {
+        "12720mu2/sinko/6": {
+      "enabled": true,
+      "type": "money_amount",
+      "fallbackProfile": "12720wealth_threshold",
+      "messagePolicy": {
+        "scope": "all_after_latest_kanteishi",
+        "matchMode": "any_message_valid",
+        "preserveSeparateMessages": true
+      },
+      "result": {
+        "valid": "continue_without_ai",
+        "ambiguous": "use_existing_ai",
+        "rejected": "use_existing_ai"
+      }
+    },
     "12704mu1/sinko/1": {
       "enabled": true,
       "type": "concern_presence_or_disclosure",
