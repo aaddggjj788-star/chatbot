@@ -4,7 +4,10 @@
         "start": "22:40",
         "end": "09:00"
     },
-    "spanMatchExclude": [],
+    "spanMatchExclude": [
+        "12719yu1/sinko/7",
+        "12719yu1/sinko/14"
+    ],
     "phases": {
         "mu1": {
             "fileId": "12719mu1sinko",
