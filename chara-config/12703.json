@@ -11,6 +11,10 @@
             "do": {
                 "searchTarget": "12703mu1/sinko/1",
                 "useCurrentRow": true
+            },
+            "minElapsedMinutes": {
+                "before1700": 30,
+                "after1700": 20
             }
         },
         "mu2": {
@@ -129,7 +133,7 @@
                 "useCurrentRow": true
             }
         },
-                "yu18": {
+        "yu18": {
             "fileId": "12703yu18musinko"
         }
     }
