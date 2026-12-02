@@ -1,0 +1,24 @@
+{
+  "kid": "12703",
+  "routingPolicy": {
+    "baseProfile": "12703.json",
+    "phaseProfileRule": "最新の実送信コメントアウト・配信日程・特殊展開フラグを照合し、通常/特殊の正しいJSONを選択する。",
+    "fallback": "同じmu/yu系列内で以前の既存日程JSONへ戻せるが、内容は以前の進捗の再利用を意味しない。日程差がある場合は不明な状態のまま扱い、返信履歴の確認を必須とする。",
+    "doNotCrossBoundary": true,
+    "commentKidMismatch": "原稿は12703、運用指定は12703。IDに関する自動補正は禁止。"
+  },
+  "specialMappings": {
+    "12703mu2late": {
+      "source": "特殊展開/無料2日目/返信ログ.txt",
+      "condition": "無料2日目18時以降の専用展開。切替判定は外部システム"
+    },
+    "12703yu1late": {
+      "source": "特殊展開/有料1日目/返信ログ.txt",
+      "condition": "有料1日目18時以降。切替判定は外部システム"
+    },
+    "12703yu18special": {
+      "source": "特殊展開/有料18日目/返信ログ.txt",
+      "condition": "有料18日目の当日専用展開。切替判定は外部システム"
+    }
+  }
+}

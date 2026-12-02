@@ -1,0 +1,136 @@
+{
+    "charaId": "12703",
+    "globalStopTime": {
+        "start": "22:40",
+        "end": "09:00"
+    },
+    "spanMatchExclude": [],
+    "phases": {
+        "mu1": {
+            "fileId": "12703mu1sinko",
+            "do": {
+                "searchTarget": "12703mu1/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "mu2": {
+            "fileId": "12703mu2sinko",
+            "do": {
+                "searchTarget": "12703mu2/sinko/1",
+                "useCurrentRow": true
+            },
+            "ho": {
+                "searchTarget": "12703mu2/sinko/2",
+                "useCurrentRow": true
+            }
+        },
+        "mu2pm": {
+            "fileId": "12703mu2pmsinko",
+            "ho": {
+                "searchTarget": "12703mu2pm/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu1": {
+            "fileId": "12703yu1sinko",
+            "ho": {
+                "searchTarget": "12703yu1/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu1pm": {
+            "fileId": "12703yu1pmsinko",
+            "ho": {
+                "searchTarget": "12703yu1pm/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu2": {
+            "fileId": "12703yu2sinko",
+            "ho": {
+                "searchTarget": "12703yu2/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu3": {
+            "fileId": "12703yu3sinko",
+            "ho": {
+                "searchTarget": "12703yu3/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu4": {
+            "fileId": "12703yu4sinko",
+            "ho": {
+                "searchTarget": "12703yu4/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu5": {
+            "fileId": "12703yu5sinko",
+            "ho": {
+                "searchTarget": "12703yu5/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu6": {
+            "fileId": "12703yu6sinko",
+            "ho": {
+                "searchTarget": "12703yu6/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu7": {
+            "fileId": "12703yu7sinko",
+            "ho": {
+                "searchTarget": "12703yu7/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu8": {
+            "fileId": "12703yu8sinko",
+            "ho": {
+                "searchTarget": "12703yu8/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu9": {
+            "fileId": "12703yu9sinko",
+            "ho": {
+                "searchTarget": "12703yu9/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu12": {
+            "fileId": "12703yu12sinko",
+            "ho": {
+                "searchTarget": "12703yu12/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu19": {
+            "fileId": "12703yu19sinko",
+            "ho": {
+                "searchTarget": "12703yu19/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu20": {
+            "fileId": "12703yu20sinko",
+            "ho": {
+                "searchTarget": "12703yu20/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu18mu": {
+            "fileId": "12703yu18musinko",
+            "ho": {
+                "searchTarget": "12703yu18mu/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+                "yu18": {
+            "fileId": "12703yu18musinko"
+        }
+    }
+}
