@@ -26,6 +26,10 @@
             "ho": {
                 "searchTarget": "12703mu2/sinko/2",
                 "useCurrentRow": true
+            },
+            "minElapsedMinutes": {
+                "before1700": 30,
+                "after1700": 20
             }
         },
         "mu2pm": {
@@ -33,6 +37,10 @@
             "ho": {
                 "searchTarget": "12703mu2pm/sinko/1",
                 "useCurrentRow": true
+            },
+            "minElapsedMinutes": {
+                "before1700": 30,
+                "after1700": 20
             }
         },
         "yu1": {
