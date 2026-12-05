@@ -7479,7 +7479,15 @@ console.log(`[LIST] 実処理対象ユーザー: ${targets.length}件`);
       }
     }
 
-
+    if (String(kid) === '12646') {
+      console.log(
+        `[CONSULTATION-CHECK] ` +
+        `uid=${uid} ` +
+        `target=${analysis.target} ` +
+        `reason="${analysis.reason}" ` +
+        `userTexts=${analysis.firstConsultationUserTexts?.length ?? 0}`
+      );
+    }
     // ==========================================
     // 12646 初回相談内容の保存・相談待ち登録
     // ==========================================
