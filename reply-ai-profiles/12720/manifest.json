@@ -1,0 +1,28 @@
+{
+  "kid": "12720",
+  "baseProfile": "12720.json",
+  "phaseProfiles": [
+    "12720mu1.json",
+    "12720mu2.json",
+    "12720yu1.json",
+    "12720yu2.json",
+    "12720yu3.json",
+    "12720yu4.json",
+    "12720yu4mu.json",
+    "12720yu5.json",
+    "12720yu6.json",
+    "12720yu7.json",
+    "12720yu7mu.json",
+    "12720yu8.json",
+    "12720yu9.json",
+    "12720yu10.json",
+    "12720yu11.json",
+    "12720yu11mu.json",
+    "12720yu12.json"
+  ],
+  "notes": [
+    "無料1～2、有料1～12、特殊3件。",
+    "解説補助・人手確認用。自動進行・送信未対応。",
+    "範囲外は停止。"
+  ]
+}

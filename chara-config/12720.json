@@ -1,0 +1,79 @@
+{
+    "charaId": "12720",
+    "globalStopTime": {
+        "start": "22:40",
+        "end": "09:00"
+    },
+    "spanMatchExclude": [],
+    "phases": {
+        "mu1": {
+            "fileId": "12720mu1sinko",
+            "do": {
+                "searchTarget": "12720mu1/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "mu2": {
+            "fileId": "12720mu2sinko",
+            "do": {
+                "searchTarget": "12720mu2/sinko/0",
+                "useCurrentRow": true
+            },
+            "ho": {
+                "searchTarget": "12720mu2/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu1": {
+            "fileId": "12720yu1sinko",
+            "ho": {
+                "searchTarget": "12720yu1/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu5": {
+            "fileId": "12720yu5sinko",
+            "ho": {
+                "searchTarget": "12720yu5/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu12": {
+            "fileId": "12720yu12sinko",
+            "ho": {
+                "searchTarget": "12720yu12/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu4mu": {
+            "fileId": "12720yu4musinko",
+            "ho": {
+                "searchTarget": "12720yu4mu/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu7mu": {
+            "fileId": "12720yu7musinko",
+            "ho": {
+                "searchTarget": "12720yu7mu/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu11mu": {
+            "fileId": "12720yu11musinko",
+            "ho": {
+                "searchTarget": "12720yu11mu/sinko/1",
+                "useCurrentRow": true
+            }
+        },
+        "yu4": {
+            "fileId": "12720yu1sinko"
+        },
+        "yu7": {
+            "fileId": "12720yu5sinko"
+        },
+        "yu11": {
+            "fileId": "12720yu5sinko"
+        }
+    }
+}

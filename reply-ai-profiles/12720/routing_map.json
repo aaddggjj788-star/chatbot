@@ -1,0 +1,14 @@
+{
+  "kid": "12720",
+  "routingPolicy": {
+    "baseProfile": "12720.json",
+    "phaseProfileRule": "タグの / より前の文字列と完全一致するファイルを参照。",
+    "fallback": "該当なしは停止（共通返信ログから日程を推測しない）",
+    "doNotCrossBoundary": true
+  },
+  "specialMappings": {
+    "12720yu4mu": "12720yu4mu.json",
+    "12720yu7mu": "12720yu7mu.json",
+    "12720yu11mu": "12720yu11mu.json"
+  }
+}
