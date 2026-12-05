@@ -12,7 +12,13 @@ const FILE = path.join(
 function load() {
   if (!fs.existsSync(FILE)) return {};
 
-  return JSON.parse(fs.readFileSync(FILE, 'utf8'));
+  const content = fs.readFileSync(FILE, 'utf8').trim();
+
+  if (!content) {
+    return {};
+  }
+
+  return JSON.parse(content);
 }
 
 function save(data) {
