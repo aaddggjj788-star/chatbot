@@ -8,6 +8,7 @@ const rc = require('./reply-checker');
 const supportChecker = require('./support-checker');
 const contactChecker = require('./contact-checker');
 const generatedQueue = require('./generated-queue');
+const consultationQueue = require('./consultation-queue');
 // 生成ID確認後の簡易コマンド用
 const activeGeneratedConfirm = new Map();
 
@@ -1473,6 +1474,32 @@ if (generatedSkipMatch) {
     `【生成ID:${id}】スキップ済みに変更しました`
   );
 }
+
+
+
+  // ==========================================
+  // 初回相談の確認待ち一覧
+  // ==========================================
+  if (text === '相談一覧') {
+    const items = consultationQueue.list();
+
+    if (items.length === 0) {
+      return reply('【初回相談】確認待ちの会員はいません');
+    }
+
+    const lines = [
+      '【初回相談・確認待ち】',
+      '',
+      ...items.map((item, index) =>
+        `${index + 1}. ${item.userName || '名前なし'}\n` +
+        `UID：${item.uid}\n` +
+        `KID：${item.kid}\n` +
+        `状態：${item.status}`
+      )
+    ];
+
+    return reply(lines.join('\n\n').slice(0, 4500));
+  }
 
 
   // ─── 「返信対象外チェック」───────────────────────────────────

@@ -32,6 +32,7 @@ const { parse: parseCSVSync } = require('csv-parse/sync');
 const { sendSlack, isSlackOnly } = require('./slack-notify');
 const { checkReplySafety } = require('./reply-safety');
 const generatedQueue = require('./generated-queue');
+const consultationQueue = require('./consultation-queue');
 const OpenAI = require('openai');
 const structuredQuestionRules = require('./reply-structured-rules.json');
 const REPLY_SAFETY_IGNORE_FILE = path.join(
@@ -7004,11 +7005,13 @@ async function saveFirstConsultation(page, kid, uid, historyUserTexts) {
   const key = `${uid}|12646`;
   const hash = crypto.createHash('sha256')
     .update(JSON.stringify(userTexts), 'utf8').digest('hex');
-  const state = readFirstConsultationState();
-  if (state[key]?.hash === hash) {
-    console.log(`[CONSULTATION] uid=${uid} 既に同じメッセージ群を処理済み → スキップ`);
-    return false;
-  }
+const state = readFirstConsultationState();
+if (state[key]?.hash === hash) {
+  console.log(
+    `[CONSULTATION] uid=${uid} 同じメッセージ群を保存済み`
+  );
+  return true;
+}
 
   // サポート画面はそのまま維持し、新しいタブで会員詳細 → ユニーク情報設定へ。
   const detailLink = frame.locator(
@@ -7476,24 +7479,56 @@ console.log(`[LIST] 実処理対象ユーザー: ${targets.length}件`);
       }
     }
 
+
     // ==========================================
-    // 12646 初回相談内容の保存
+    // 12646 初回相談内容の保存・相談待ち登録
     // ==========================================
     if (
       String(kid) === '12646' &&
-      (
-        analysis.reason ===
-          '履歴100件ページにも鑑定士メッセージなし'
-      )
+      analysis.reason ===
+        '履歴100件ページにも鑑定士メッセージなし'
     ) {
       try {
-        await saveFirstConsultation(
-          page, kid, uid, analysis.firstConsultationUserTexts || []
+        // ① 既存処理で相談内容を要約・保存
+        const saved = await saveFirstConsultation(
+          page,
+          kid,
+          uid,
+          analysis.firstConsultationUserTexts || []
         );
+
+        // ② 保存成功、または保存済みの場合だけ登録
+        if (saved === true) {
+
+          consultationQueue.upsert({
+            uid: String(uid),
+            kid: String(kid),
+            userName: String(userName || ''),
+            type: 'no_kanteishi_history'
+          });
+
+          console.log(
+            `[CONSULTATION-QUEUE] 相談待ち登録成功 ` +
+            `uid=${uid} kid=${kid}`
+          );
+
+          // ③ 返信は送信せず、次の会員へ進む
+          continue;
+        }
+
+        console.log(
+          `[CONSULTATION-QUEUE] uid=${uid} ` +
+          `相談内容の保存が確認できないため登録しません`
+        );
+
       } catch (err) {
-        console.error(`[CONSULTATION-ERROR] uid=${uid} kid=${kid}: ${err.message}`);
+        console.error(
+          `[CONSULTATION-ERROR] ` +
+          `uid=${uid} kid=${kid}: ${err.message}`
+        );
       }
     }
+
 
     if (!analysis.target) {
 
